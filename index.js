@@ -44,4 +44,35 @@ const bookStore = {
 }
 
 // Write your code here!
+// Select the title element
+const bookStoreTitle = document.getElementById("header");
+
+// Change title text to bookstore name
+bookStoreTitle.textContent = bookStore.name;
+
+// Select the book list element
+const bookList = document.getElementById("book-list");
+
+// Loop through each book in the catalog
+bookStore.books.forEach(book => {
+  // Create elements
+  const bookContainer = document.createElement("li");
+  const bookTitle = document.createElement("h3");
+  const bookAuthor = document.createElement("p");
+  const bookImage = document.createElement("img");
+
+  // Set content for each element
+  bookTitle.textContent = book.title;
+  bookAuthor.textContent = book.author;
+  bookImage.src = book.imageUrl;
+
+  // Append book info to the container
+  bookContainer.appendChild(bookTitle);
+  bookContainer.appendChild(bookAuthor);
+  bookContainer.appendChild(bookImage);
+
+  // Append container to the book list
+  bookList.appendChild(bookContainer);
+});
+
 
